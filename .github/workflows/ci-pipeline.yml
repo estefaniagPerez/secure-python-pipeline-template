@@ -1,0 +1,47 @@
+name: Secure CI Pipeline
+
+# Trigger on Push to Main or PRs (Standard GitFlow/Trunk-Based pattern)
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-secure:
+    runs-on: ubuntu-latest
+    
+    steps:
+    # 1. Checkout Code
+    - uses: actions/checkout@v3
+    
+    # 2. Set up Python environment
+    - name: Set up Python 3.10
+      uses: actions/setup-python@v4
+      with:
+        python-version: "3.10"
+        
+    # 3. Install Dependencies
+    - name: Install Security & Test Tools
+      run: |
+        python -m pip install --upgrade pip
+        pip install flake8 bandit pytest
+        
+    # 4. Linting
+    # Fails the build if syntax is bad
+    - name: Lint with flake8
+      run: |
+        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+
+    # 5. Security Scanning
+    # Uses 'Bandit' to check for common Python vulnerabilities
+    - name: Security Scan (Bandit)
+      run: |
+        bandit -r src -f custom
+
+    # 6. Automated Testing
+    - name: Run Unit Tests
+      env:
+          PYTHONPATH: src
+      run: |
+        pytest

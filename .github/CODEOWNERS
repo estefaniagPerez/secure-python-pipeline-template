@@ -1,0 +1,19 @@
+# .github/CODEOWNERS
+
+# 1. Default Owners
+# Assign a default code owner for all files
+* @estefaniagPerez
+
+# 2. Security Critical Files
+# Force a specific review if the workflow or security config changes
+.github/workflows/  @estefaniagPerez
+.bandit             @estefaniagPerez
+
+# 3. Source Code
+# If you add a team later, you can assign them here
+src/    @estefaniagPerez
+test/   @estefaniagPerez
+
+# 4. Documentation (Optional: Often requires less strict review)
+README.md           @estefaniagPerez
+docs/               @estefaniagPerez
